@@ -1,0 +1,387 @@
+---
+title: "Functional enrichment analysis"
+format:
+  html:
+    code-fold: true
+    self-contained: true
+editor: visual
+params:
+  ensembl_dataset: "mmusculus_gene_ensembl"
+  ensembl_version: 114
+  algorithm: "weight01"
+  statistic: "fisher"
+  background: ""
+  selection: ""
+  hsa_orthology: FALSE
+  outprefix: "functional_enrichment_results"
+  pval_thr: 0.01
+  nb_terms: "sig"
+---
+
+# Functional enrichment analysis
+
+This notebook is a wrapper for the topGO package (documentation [here](https://bioconductor.org/packages/release/bioc/vignettes/topGO/inst/doc/topGO.pdf)).
+
+## How to use
+
+-   When performing GSEA, choose `statistic="ks"` and submit as `selection` a two columns table with Ensembl gene name in the first column and a score in the second column
+
+-   For simple GO hypergeometric test, choose `statistic="fisher"` and give in `background` a one column list of Ensembl IDs of background genes and in `selection` a one column list of Ensembl IDs of genes to test
+
+-   `hsa_orthology=True` will run the analysis of human 1to1 orthologs of the supplied genes
+
+Here is the list of the parameters :
+
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| Parameter       | Value                                                                            | Description                                                                                              |
++=================+==================================================================================+==========================================================================================================+
+| ensembl_dataset | default is ggallus_gene_ensembl                                                  | Name of a biomart dataset. Use `listDatasets(useEnsembl('genes'))` to see the list of available datasets |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| ensembl_version | default is 108                                                                   | Ensembl version                                                                                          |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| hsa_orthology   | False (default) or True                                                          | Perform test on human orthologs                                                                          |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| algorithm       | One of 'weight01' (default), 'classic', 'elim', 'weight', 'lea' or 'parentchild' | topGO ontology traversal algorithm                                                                       |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| topGO statistic | One of 'fisher' (default) or 'ks'                                                | statistic used by topGO. ks for GSEA and fisher for                                                      |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| outprefix       | "functional_enrichment_results"                                                  | Name of output prefix                                                                                    |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| | pval_thr      | | 0.01 as default                                                                | | p.value threshold for plotting. (No multiple testing correction is performed)                          |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+| nb_terms        | default is 10. NA for all, "sig" for only significant terms                      | Number of most significant terms outputted per ontology                                                  |
++-----------------+----------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+
+
+| 
+
+```{r, echo=F, message=F}
+library(ggplot2)
+library(kableExtra)
+library(reshape2)
+library(dplyr)
+library(topGO)
+library(biomaRt)
+httr::set_config(httr::timeout(1200))
+```
+
+```{r, echo=F}
+
+if (!params$statistic %in% c("ks", "fisher")) {
+  stop("Parameter 'statistic' must be 'ks' or 'fisher'")
+}
+if (!params$algorithm %in% c("weight01", "classic", "elim", "weight", "lea", "parentchild")) {
+  stop("Parameter 'algorithm' must be 'weight01', 'classic', 'elim', 'weight', 'lea' or 'parentchild'")
+}
+if (params$nb_terms=="sig"){
+  nb_terms="sig"
+} else if (!is.numeric(params$nb_terms) | params$nb_terms=="NA"){
+  nb_terms = NA
+} else {
+  nb_terms < params$nb_terms
+}
+if (!file.exists(params$background) & params$statistic=="fisher") {
+  stop(paste0("File ", params$background, " is required but not found."))
+}
+if (!file.exists(params$selection)) {
+  stop(paste0("File ", params$selection, " is required but not found."))
+}
+
+
+
+```
+
+## Supplied parameters :
+
+```{r, include=TRUE}
+kable(data.frame(Parameter=names(params),Value=unlist(params)),row.names = F) %>%
+  kable_styling(font_size = 12) %>%
+  column_spec(1:2, monospace=T)
+
+```
+
+## Prepare topGO format gene vector
+
+```{r}
+if (params$statistic == "fisher"){
+  background.genes <- read.table(params$background)[,1]
+  sel.genes <- read.table(params$selection)[,1]
+  genes.vector <- factor(ifelse(background.genes %in% sel.genes,1,0))
+  names(genes.vector) <- background.genes
+} else {
+  sel.genes <- read.table(params$selection)
+  if (ncol(sel.genes) != 2) {
+    stop(paste0("When running KS test, ", params$selection, " must have 2 columns"))
+  }
+  genes.vector <- sel.genes[,2]
+  names(genes.vector) <- sel.genes[,1]
+}
+
+```
+
+## Retrieve Ensembl GO annotation
+
+```{r}
+mart <- useEnsembl(
+  dataset = params$ensembl_dataset,
+  biomart='ensembl',
+  version = params$ensembl_version
+  )
+
+
+if (!params$hsa_orthology){
+
+  gene_ids <- getBM(attributes = c("ensembl_gene_id"), mart = mart)	
+  chunks <- split(gene_ids, ceiling(seq_along(gene_ids) / 500))
+  ## Todo : fix chunks
+  results <- lapply(chunks, function(batch) {
+    biomaRt::getBM(
+       attributes = c(
+         'ensembl_gene_id',
+         'go_id',
+          'namespace_1003',
+          'name_1006'
+       ),
+       filters = "ensembl_gene_id",
+       values = batch,
+       mart = mart
+    )
+  })  
+  mygo <- "GO:0006006"
+  res.mygo <-  biomaRt::getBM(
+       attributes = c(
+         'ensembl_gene_id',
+         'go_id',
+          'namespace_1003',
+          'name_1006'
+       ),
+       filters = "go_parent_term",
+       values = mygo,
+       mart = mart
+    )
+  length(unique(res.mygo$ensembl_gene_id))
+  
+  
+
+  goids <- do.call(rbind, results)
+  
+  
+  gene2GO <- split(goids$go_id, goids$ensembl_gene_id)
+
+#  goids <- getBM(
+#  attributes = c(
+#    'ensembl_gene_id',
+#    'go_id',
+#    'namespace_1003',
+#    'name_1006'),
+#  values=gene_ids,
+#  mart = mart
+#  )
+} else {
+  gene_ids <- getBM(attributes = c("ensembl_gene_id"), mart = mart)
+  chunks <- split(gene_ids, ceiling(seq_along(gene_ids) / 500))
+  results <- lapply(chunks, function(batch) {
+    biomaRt::getBM(
+       attributes = c(
+	'ensembl_gene_id',
+        'hsapiens_homolog_ensembl_gene',
+        'hsapiens_homolog_orthology_type'
+       ),
+       filters = "ensembl_gene_id",
+       values = batch,
+       mart = mart
+    )
+  })
+  orthology.table <- do.call(rbind, results) %>%
+    filter(
+      hsapiens_homolog_orthology_type == "ortholog_one2one"
+    )
+  #orthology.table <- getBM(
+  #  attributes = c(
+  #    'ensembl_gene_id',
+  #    'hsapiens_homolog_ensembl_gene',
+  #    'hsapiens_homolog_orthology_type'
+  #    ),
+  #  mart = mart
+  #  ) %>% filter(
+  #    hsapiens_homolog_orthology_type == "ortholog_one2one"
+  #  )
+  rownames(orthology.table) <- orthology.table$ensembl_gene_id
+  orth.genes.hsa <- unique(orthology.table$hsapiens_homolog_ensembl_gene)
+  
+  hsa.mart <- useEnsembl(
+    dataset = "hsapiens_gene_ensembl",
+    biomart='ensembl',
+    version = params$ensembl_version
+  )
+  
+  # Retrieve GO terms for ortholog genes
+  goids <- getBM(
+    filters = "ensembl_gene_id",
+    values = orth.genes.hsa,
+    attributes = c(
+      'ensembl_gene_id',
+      'go_id',
+      'namespace_1003',
+      'name_1006'),
+    mart = hsa.mart
+    )
+  
+  
+  # goids$ensembl_gene_id <- goids$hsapiens_homolog_ensembl_gene
+}
+
+
+# Convert gene -> GO mapping to the topGO format for each ontology
+
+# Split by ontology
+gene2go.mapping <- goids %>% 
+  dplyr::filter(namespace_1003 != "") %>%
+  group_by(namespace_1003) %>%
+  dplyr::select(ensembl_gene_id,go_id) %>%
+  group_split()
+
+# Add names
+ shorten_go_family <- function(str){
+    paste0(sapply(strsplit(str,"_"),function(x){ return(toupper(substring(x,1,1)))}),collapse = "")
+  }
+
+names(gene2go.mapping) <- sapply(gene2go.mapping,function(tab){return(shorten_go_family(tab$namespace_1003[1]))})
+ gene2go.mapping <- lapply(gene2go.mapping,function(tab){return(data.frame(tab[,c("ensembl_gene_id","go_id")]))})
+ 
+  # get topGo format : list of GO vector for each gene
+ gene2go.mapping <- lapply(gene2go.mapping,function(tab){
+  tab <- tab %>% 
+    group_by(ensembl_gene_id) %>% 
+    summarise(go.ids=list(unique(go_id))) 
+  res <- tab$go.ids
+  names(res) <- tab$ensembl_gene_id
+  return(res)
+})
+
+```
+
+Found GO terms for `r length(unique(goids[goids$go_id != "",]$ensembl_gene_id))` genes
+
+## 
+
+```{r, eval=params$hsa_ortholog, include=params$hsa_ortholog}
+cat("## Retrieve human orthologs")
+# convert gene vector to hsa ids
+genes.vector <- genes.vector[names(genes.vector) %in% rownames(orthology.table)]
+names(genes.vector) <- orthology.table[names(genes.vector),2]
+
+
+
+```
+
+## Run enrichment test for each ontology
+
+```{r}
+res.tab.list  <- list()
+sig_genes_tab_list <- list()
+for (ont in c("BP","MF","CC")){
+  topGOdata <- new(
+    "topGOdata",
+     ontology = ont,
+     allGenes = genes.vector,
+     geneSelectionFun = function(x) TRUE,
+     # annot=go2gene,
+     annot = annFUN.gene2GO,
+     gene2GO = gene2go.mapping[[ont]]
+  )
+  res <- runTest(
+    topGOdata,
+    algorithm = params$algorithm,
+    statistic = params$statistic
+    )
+  
+  if (is.na(nb_terms)) {
+    nNodes <- length(score(res))
+  } else if (nb_terms == "sig") {
+    nNodes <- sum(score(res) < params$pval_thr, na.rm = TRUE)
+  } else {
+    nNodes <- nb_terms
+  } 
+  res.tab <- GenTable(topGOdata, pval=res, numChar=1000, topNodes=nNodes)
+  
+  # There is a bug a topGO messing wiht column names when only one term is significant
+  colnames(res.tab) <- c("GO.ID", "Term", "Annotated", "Significant", "Expected", "pval")
+  res.tab$ontology <- ont
+  res.tab.list = c(res.tab.list, list(res.tab))
+  
+  # Make a table with all significant genes per term
+  go_terms <- usedGO(topGOdata)
+  genes_per_term <- genesInTerm(topGOdata)
+  sig_genes <- sigGenes(topGOdata)
+  sig_genes_tab <- data.frame(
+    GO_ID = go_terms,
+    nb_sig_genes = sapply(go_terms, function(go) {
+      length(intersect(genes_per_term[[go]], sig_genes))
+    }),
+    sig_genes = sapply(go_terms, function(go) {
+      paste(intersect(genes_per_term[[go]], sig_genes), collapse = ",")
+    }),
+    stringsAsFactors = FALSE
+  )
+  sig_genes_tab_list <- c(sig_genes_tab_list, list(sig_genes_tab))
+
+}
+
+res.tab <- do.call(rbind, res.tab.list) 
+res.tab$pval <- as.numeric(res.tab$pval)
+res.tab <- arrange(res.tab, pval)
+res.tab.sign <- dplyr::filter(res.tab, pval <= 0.01)
+
+sig_genes_tab <- do.call(rbind, sig_genes_tab_list)
+
+res.tab$Term <- factor(res.tab$Term, levels = rev(unique(res.tab$Term)))
+
+
+
+```
+
+# Results
+
+## Table of all significant terms
+
+```{r}
+kable(res.tab.sign) %>% 
+  kable_styling() %>%
+  scroll_box(height = "400px")
+```
+
+## Plot significant terms
+
+```{r}
+#| fig-height: 15
+
+insert_line_breaks <- function(x, width = 30) {
+  sapply(x, function(s) paste(strwrap(s, width = width), collapse = "\n"))
+}
+res.tab.sign$Term <- insert_line_breaks(res.tab.sign$Term, width = 30)
+
+
+ggplot(data=res.tab.sign,
+       aes(y=Term,x=-log10(pval),fill=-log10(pval)))+
+    geom_bar(stat="identity") +
+    scale_fill_viridis_b() +
+    facet_grid(ontology~., scales = "free_y", shrink = T, space = "free")+
+    theme_light() +
+    ggtitle("Functional enrichment results")
+
+```
+
+Output table with significant terms
+
+```{r}
+tsv_output_file <- paste0(params$outprefix, "_sig_terms.tsv")
+res.tab$Term <- gsub("\n", "", res.tab$Term)
+write.table(res.tab, file=tsv_output_file, col.names = T, quote = F, row.names = F, sep="\t")
+
+sig_genes_output_file <- paste0(params$outprefix, "_sig_genes_per_term.tsv")
+write.table(sig_genes_tab, file=sig_genes_output_file, col.names = T, quote = F, row.names = F, sep="\t")
+```
+
+```{r}
+sessionInfo()
+```
