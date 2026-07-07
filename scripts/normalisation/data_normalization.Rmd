@@ -1,0 +1,378 @@
+---
+title: "Normalization of read counts in `r params$features`"
+authors: "Nathalie Vialaneix, Sylvain Foissac"
+date: "`r format(Sys.time(), '%d %B, %Y')`"
+output:
+  html_document:
+    toc: yes
+    self_contained: true
+params:
+  filepeaks: "/run/user/1000/gvfs/sftp:host=genobioinfo,user=cguyomar/home/cguyomar/fragencode/workspace/geneswitch/results/srnaseq/gallus_gallus/shortstack_quantification_0.5-4.0.3.GRCg6a.24-10-03/counts_PAD_20_Dicer_20_30_mincov_0.5.tsv"
+  fileheaders: "/run/user/1000/gvfs/sftp:host=genobioinfo,user=cguyomar/home/cguyomar/fragencode/workspace/geneswitch/results/srnaseq/gallus_gallus/shortstack_quantification_0.5-4.0.3.GRCg6a.24-10-03/counts_PAD_20_Dicer_20_30_mincov_0.5.tsv"
+  features: "genes"
+  outimage: "/run/user/1000/gvfs/sftp:host=genobioinfo,user=cguyomar/home/cguyomar/fragencode/workspace/geneswitch/results/srnaseq/gallus_gallus/shortstack_quantification_0.5-4.0.3.GRCg6a.24-10-03/normalisation/img/"
+  outres: "/run/user/1000/gvfs/sftp:host=genobioinfo,user=cguyomar/home/cguyomar/fragencode/workspace/geneswitch/results/srnaseq/gallus_gallus/shortstack_quantification_0.5-4.0.3.GRCg6a.24-10-03/normalisation/"
+  fromcol: "4"
+  feature_name_col: "1"
+  indnum: ""
+  condnum: ""
+  outname: "normfeatures"
+  norm: "all"
+  metadata: "2,4,5"
+  metadata_names: "stage,tissue,ind"
+  colored_metadata: "tissue"
+  labels: True
+  labsize: 2
+  skip: 0
+  sep: "_"
+---
+
+**Possible improvements**
+
+* add a filter on cumulative counts (minsum)
+
+* make `indnum` and/or `condnum` optional
+
+* add an optional design file
+
+* add MA plots
+
+This file performs the normalization of count data assigned to 
+`r params$features` that are obtained in different experimental conditions. 
+
+```{r fileParam}
+file_peaks <- params$filepeaks # count data file, with or without header, separated with tabulations
+file_headers <- params$fileheaders # file in which headers are included
+features <- params$features # name of studied genomic elements
+out_images <- params$outimage # output image directory
+out_results <- params$outres # output result directory
+fromcol <- as.numeric(params$fromcol) # column from which the count data start in count data file
+feature.name.col <- as.numeric(params$feature_name_col) # column used as label for features (must be before fromcol)
+metadata <- as.integer(strsplit(params$metadata,",")[[1]]) # comma separated positions of metadata in column names
+metadata.names <- strsplit(params$metadata_names,",")[[1]] # comma separated metadata names
+colored.metadata <- params$colored_metadata # name of the metadata factor to use to color the PCA plot
+indnum <- as.numeric(params$indnum) # ((deprecated) position of the individual in column name
+condnum <- as.numeric(params$condnum) # (deprecated) position of the condition in column name
+outname <- params$outname # base string for output file names
+norm <- params$norm # string indicating the normalization to perform - must be one of "TMM", "LOESS" and "all"
+labels <- params$labels # display or not labels in PCA plots
+labsize <- params$labsize # size of labels in PCA plots
+skip <- as.integer(params$skip) # number of lines to skip while reading input data file
+sep <- params$sep # string indicating character to split colnames into metadata factors (can use regexp like [_,-])
+```
+
+This file has been produced with the following options:
+```{r printParams}
+params
+```
+
+```{r checkParams}
+if (!is.na(condnum) & !is.na(indnum)){
+  cat("Detecting deprecated parameters 'indnum' and 'condnum'. Ignoring 'metadata'")
+  metadata < c(indnum,condnum)
+  metadata.names <- c("ind","cond")
+  colored.metadata <- "cond"
+}
+if (length(metadata) != length(metadata.names)){
+  cat("metadata must have the same length as metadata_names")
+  knitr::knit_exit()
+}
+```
+
+All analyses are performed with the methods implemented in the ```edgeR```
+package. 
+
+This pipeline will:
+
+1/ first import and describe the data;
+
+2/ then perform the chosen normalization and compares it with the raw data;
+
+3/ finally export the normalized count data and save the DGE object.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The packages are loaded with (checked if they are installed before running the
+script):
+
+```{r loadPackages, message=FALSE, warning=FALSE}
+library("reshape2")
+library("FactoMineR")
+library("factoextra")
+library("edgeR")
+library("csaw")
+library("knitr")
+library("kableExtra")
+library("dplyr")
+```
+
+## Data description and importation
+
+The data are loaded using:
+
+```{r importData, message=FALSE}
+if (file_peaks == file_headers) {
+  raw_counts <- read.table(file_peaks, header = TRUE, skip = skip)
+} else {
+  raw_counts <- read.table(file_peaks, header = FALSE, skip = skip)
+  headers <- read.table(file_headers, nrows = 1)
+  colnames(raw_counts) <- headers
+}
+peak_desc <- raw_counts[, 1:(fromcol-1), drop = FALSE]
+peak_desc <- cbind(peak_desc[,feature.name.col], peak_desc[,-feature.name.col])
+
+raw_counts <- as.matrix(raw_counts[, fromcol:ncol(raw_counts)])
+selected <- rowSums(raw_counts) > 0
+splits_names <- strsplit(colnames(raw_counts), split = sep)
+
+splits_names <- matrix(unlist(splits_names), nrow = ncol(raw_counts), 
+                       byrow = TRUE)
+
+design <- data.frame(splits_names[,metadata],stringsAsFactors = T)
+colnames(design) <- metadata.names
+
+# design <- data.frame("ind" = splits_names[, indnum], 
+#                      "condition" = splits_names[, condnum])
+# design$condition <- factor(design$condition, levels = unique(design$condition))
+kable(design) %>%
+  kable_styling()
+```
+
+
+### Raw counts
+
+The dimensions of the raw count matrix are equal to:
+```{r basicCountDesc}
+dim(raw_counts)
+```
+which shows that the data contains `r ncol(raw_counts)` columns (samples) and 
+`r nrow(raw_counts)` rows (`r features`). And a quick look is obtained by:
+```{r headCounts}
+kable(head(raw_counts)) %>%
+  kable_styling()%>%
+    scroll_box(width = "100%")
+```
+
+
+## Basic exploratory analysis of raw counts
+
+It is often useful, in order to visualize the count distribution, to compute 
+"pseudo counts", which are log-transformed counts:
+```{r pseudoCounts}
+pseudo_counts <- log2(raw_counts[selected, ] + 0.5) # note: 0.5 is used to fit csaw choice
+kable(head(pseudo_counts))%>%
+  kable_styling()  %>%
+    scroll_box(width = "100%")
+
+df <- melt(pseudo_counts, id = rownames(raw_counts))
+names(df)[1:2] <- c("id", "sample")
+df$method <- rep("Raw counts", nrow(df))  
+kable(head(df))%>%
+  kable_styling()
+```
+
+
+### PCA - Principal Component Analysis
+
+Finally, a PCA is performed to identify the main sources of variability in the
+dataset. Pseudo-counts are used to perform this PCA.
+```{r PCA, cache = FALSE, results='hide'}
+resPCA <- PCA(t(pseudo_counts), scale.unit = TRUE, graph = FALSE)
+eigPCA <- data.frame(resPCA$eig)
+eigPCA$eig <- factor(1:nrow(eigPCA))
+p <- ggplot(eigPCA, aes(y = eigenvalue, x = eig)) + 
+  geom_bar(stat = "identity") + theme_bw() + xlab("PC number") + 
+  ylab("eigenvalue")
+print(p)
+dev.print(png, file = file.path(out_images, "pca_before_screegraph.png"),
+          width = 600, height = 600, res = 150)
+```
+
+The projection of the samples on the first two PCs is obtained with:
+```{r plotIndPCA, fig.width=12, fig.height=10}
+if (labels) {
+  p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata],
+                    show.legend = FALSE, labelsize = labsize)
+} else {
+  p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata], 
+                    label = "none")
+}
+print(p)
+ggsave(filename = file.path(out_images, "pca_before_indiv.png"), plot = p,
+       width = 2200, height = 2000, units = "px", dpi = 200)
+```
+
+This figure shows the main structure between the different biological groups of
+interest.
+
+
+## Normalization
+
+This section performs normalization with ```edgeR``` (for TMM) and with 
+```csaw``` (LOESS). If the parameter ```norm``` is set to ```"TMM"```, then
+TMM normalization (```edgeR```) is kept and if it is set to ```"LOESS"``` then 
+```csaw``` is kept.  If it is set to `"all"`, both normalizations are performed,
+compared and saved.
+
+
+### Performing normalization
+
+A DGEList object has to be created from the count data:
+```{r prepareDataEdgeR}
+dge <- DGEList(raw_counts, group = rep(1, ncol(raw_counts)), 
+               remove.zeros = TRUE, samples = design, genes = peak_desc)
+dge
+```
+
+Normalization is computed below and normalized counts and pseudo counts.
+
+```{r performNormalization}
+if (norm %in% c("TMM", "all")) {
+  dge_tmm <- calcNormFactors(dge, method = "TMM")
+  
+  pseudo_tmm <- log2(cpm(dge_tmm) + 0.5)
+  df_TMM <- melt(pseudo_tmm, id = rownames(raw_counts))
+  names(df_TMM)[1:2] <- c("id", "sample")
+  df_TMM$method <- rep("TMM", nrow(df_TMM))
+  df <- rbind(df, df_TMM)
+  rm(df_TMM)
+  
+  normc_tmm <- cpm(dge_tmm)
+  
+}
+if (norm %in% c("LOESS", "all")) {
+  dge_loess <- normOffsets(dge)
+  
+  pseudo_loess <- cpm(dge_loess, offset = dge_loess$offset, log = TRUE, 
+                      prior.count = 0.5)
+  df_loess <- melt(pseudo_loess, id = rownames(raw_counts))
+  names(df_loess)[1:2] <- c("id", "sample")
+  df_loess$method <- rep("LOESS", nrow(df_loess))
+  df <- rbind(df, df_loess)
+  rm(df_loess)
+  
+  normc_loess <- cpm(dge_loess, offset = dge_loess$offset)
+
+}
+
+df$method <- as.factor(df$method)
+df$method <- relevel(df$method, ref = "Raw counts")
+```
+
+
+### Comparing raw and normalized data with boxplots
+
+```{r boxplotNorm}
+## boxCompareNorm
+the_title <- "Boxplots of normalized pseudo counts\n
+for all samples by normalization methods"
+p <- ggplot(data = df, aes(x = sample, y = value, fill = method)) +
+  geom_boxplot() + 
+  theme_bw() +
+  ggtitle(the_title) +
+  ylab(expression(log[2] ~ (normalized ~ count + 1))) + xlab("") +
+  theme(title = element_text(size = 10), axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+
+if (length(levels(df$sample)) > 50){
+  p <- p + facet_grid(method ~ .)
+  fig_width <- 1000
+  fig_height <- 1600
+  chunk.width <- 12
+  chunk.height <- 18
+} else {
+  p <- p + facet_grid(. ~ method)
+  fig_width <- 1000
+  fig_height <- 600
+  chunk.width <- 12
+  chunk.height <- 10
+}
+
+
+```
+
+
+```{r plotBoxplot, fig.width=chunk.width, fig.height=chunk.height}
+print(p)
+dev.print(png, file = file.path(out_images, "norm_comparison.png"),
+          width = 1000, height = 600, res = 150)
+```
+
+
+### Checking normalized samples with PCA
+
+```{r PCANorm, fig.width=12, fig.height=10}
+## normPCA
+if (norm %in% c("TMM", "all")) {
+  resPCA <- PCA(t(pseudo_tmm), scale.unit = TRUE, graph = FALSE)
+  
+  if (labels) {
+    p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata],
+                      show.legend = FALSE, labelsize = labsize)
+  } else {
+    p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata],
+                      label = "none")
+  }
+  print(p)
+  ggsave(filename = file.path(out_images, "pca_after_tmm.png"), plot = p,
+         width = 2200, height = 2000, units = "px", dpi = 200)
+}
+if (norm %in% c("LOESS", "all")) {
+  resPCA <- PCA(t(pseudo_loess), scale.unit = TRUE, graph = FALSE)
+  
+  if (labels) {
+    p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata],,
+                      show.legend = FALSE, labelsize = labsize)
+  } else {
+    p <- fviz_pca_ind(resPCA, repel = TRUE, col.ind = design[,colored.metadata],,
+                      label = "none")
+  }
+  print(p)
+  ggsave(filename = file.path(out_images, "pca_after_loess.png"), plot = p,
+         width = 2200, height = 2000, units = "px", dpi = 200)
+}
+```
+
+
+## Export
+
+Various files are exported:
+
+* `tsv` files for raw counts
+
+* `rda` files for `DGEList` objects
+
+```{r export}
+if (norm %in% c("TMM", "all")) {
+  rownames(normc_tmm) <- peak_desc[selected, 1]
+  out_file <- file.path(out_results, paste0(outname, "_normc_TMM.tsv"))
+  write.table(normc_tmm, file = out_file, row.names = TRUE, col.names = NA, 
+              sep = "\t")
+  
+  out_file <- file.path(out_results, paste0(outname, "_normDGE_TMM.rds"))
+  saveRDS(dge_tmm, file = out_file)
+}
+if (norm %in% c("LOESS", "all")) {
+  rownames(normc_loess) <- peak_desc[selected, 1]
+  out_file <- file.path(out_results, paste0(outname, "_normc_loess.tsv"))
+  write.table(normc_loess, file = out_file, row.names = TRUE, col.names = NA, 
+              sep = "\t")
+  
+  out_file <- file.path(out_results, paste0(outname, "_normDGE_loess.rds"))
+  saveRDS(dge_loess, file = out_file)
+}
+```
+
+
+## Session information
+
+To obtain results similar to these, make sure that your session has identical
+properties than the one used to compile this document:
+
+```{r sessionInfo}
+sessionInfo()
+```
+
+
