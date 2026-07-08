@@ -41,15 +41,18 @@ More precisely the analyses were done in the following order:
 
 
 Note that: 
-- there are 8 files in the `data` directory that were obtained beforehand:
+- there are 11 files in the `data` directory that were obtained beforehand:
+  - `patients_with_quantseqexpr_cid23.txt` which is a 1 column file without header that includes the ids (with `_`) of the patients with quantseq expression at cid2 and 3 
   - `cleaned_count.patientsok.cid23.okheader.tsv.gz` which is a `tsv` file with header that has for each gene (in row) and each cid2 and cid3 experiment (in column, provided with the patient id and the cid number), the raw quantseq read count for the gene in the experiment
-  - `quantseq.lid.init.forde.tsv` which is a `tsv` file of 2 columns without header that gives the correspondance between old (like `10031_1`) and new (like `cid1_rep1`) for all quantseq samples (not only the ones at cid2 and cid3)
+  - `quantseq.wo27patients.cid23.lid.init.forde.tsv` which is a `tsv` file of 2 columns without header that gives the correspondance between old (like `10052_2`) and new (like `cid2_rep1`) for quantseq samples at cid2 and 3
   - `622.subjects.metadata.tsv` which is a `tsv` file with header that has basic information about the initial patients
   - `patientsok_clinical.tsv` which is a `tsv` file with header that has for each patient with all necessary clinical data as rows the different clinical data
+  - `smallrna.id.simpleid.tsv` which is a tsv file of 2 columns without header that gives the correspondance between long and small small gene ids
   - `miRTarBase_MTI.tsv.gz` which is the mirtarbase mirna-gene links 
-  - the universe of 13k expressed long genes as a 1 column `txt` file of ens ids (`block.spls.quant.allgn.txt`) and also as a 3 column `tsv` file with ensid, biotype and gene name (`block.spls.quant.allgn.id.bt.name.tsv`), to be used in the GO analysis of top spls long genes
-  - the universe of 11k expressed long genes also found in mirtarbase as a 1 column `txt` file of ensids (`block.spls.mirna.allgn.targets.expr.gnid.txt`), to be used in the GO analysis of expressed targets of top spls small genes
-  - the same but as gene names (`block.spls.mirna.allgn.targets.expr.gnid.txt`)
+  - `block.spls.quant.allgn.txt` which is a 1 column file with the universe of 13k expressed long gene ids
+  - `block.spls.quant.allgn.id.bt.name.tsv` which is the same but with ensid, biotype and gene name, to be used in the GO analysis of top spls long genes
+  - `block.spls.mirna.allgn.targets.expr.gnid.txt` which is the the universe of 11k expressed long genes also found in mirtarbase (ensids in the 1 column file), to be used in the GO analysis of expressed targets of top spls small genes
+  - `block.spls.mirna.allgn.targets.expr.gnname.txt` which is the same but with gene names
 
 I am working on the genotoul slurm cluster, on an `R` environment managed by collaborators but the versions of the packages used are provided at the end of the R reports.
 
@@ -63,44 +66,32 @@ module load statistics/R/4.3.1
 
 # Score2 computation
 
-To be done
+**To be done**
 
-# Normalisation of long gene expression across all cid2 and cid3 quantseq experiments
+# Making a matrix of long gene expession differences between cid2 and cid3
 
-Look in `$basedir/scripts/normalisation/normalisation.md`
+This includes:
+- normalisation of long gene expression across all cid2 and cid3 quantseq experiments
+- filtering for genes with more than 10% zeros
+- computing for each gene the normalised difference between its expression at cid2 and cid3 
 
-# Low long gene expression filtering
+Look in `$basedir/scripts/long/long.gene.matrix.md`
 
-For more robustness, genes with more than 10% zeros are filtered out (and double quotes are removed):
-
-```
-cd $basedir/results/normalisation
-time awk -v maxnbzeros=53 'NR==1{OFS="\t"; s="gnid\t"; for (i=2; i<NF; i++){gsub(/\"/,"",$i); s=(s)($i)("\t")} gsub(/\"/,"",$i); print (s)($i)} NR>=2{gsub(/\"/,"",$0); s=0; for(i=2; i<=NF; i++){s+=($i==0 ? 1 : 0)} if(s<maxnbzeros){print}}' normfeatures_normc_loess.tsv > normfeatures_normc_loess_keepgnless53zeros.tsv
-```
-
-which has produced a file like this:
-
-```
-# gnid	cid2_rep1	cid2_rep2 ...	cid2_rep307	cid3_rep223
-# ENSG00000000003	37.1051697117774	45.6429271524703	...	34.7596937053737	46.6403401366107
-# 13683 (531 fields)  
-```
-
-meaning that expression filtering has further removed half of the genes.
+Results are stored in `$basedir/results/long`
 
 # Formatting and gathering long and small gene delta expressions and clinical data
 
 Look in `$basedir/scripts/gathering/formatting_and_gathering.md`
 
+Results are stored in `$basedir/results/gathering`
 
 # `mixomics block.(s)PLS` analyses 
 
 Note: includes intersection between 2000 best long and expressed targets of 20 best small of comp1
 
-Run `scripts/mixomics/block.PLS.md` 
+Look in `scripts/mixomics/block.PLS.md` 
 
 Results are stored in `results/mixomics`
-
 
 # GO term enrichment for the 2000 sPLS comp1 top contributing long genes
 
