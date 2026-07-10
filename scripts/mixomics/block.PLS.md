@@ -16,7 +16,7 @@ basedir="/work/project/bridge/workspace/sdjebali/papers/diogenes_paper_2026"
 # Read the input file and check everything is fine
 
 ```
-df=read.table(paste0(basedir,"results/66patients.baseclin.quantseqgnname.mirnasimpleid.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv"),sep="\t", h=TRUE)
+df=read.table(paste0(basedir,"/results/66patients.baseclin.quantseqgnname.mirnasimpleid.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv"),sep="\t", h=TRUE)
 dim(df)
 # [1]    44 20304
 str(df)
@@ -92,7 +92,7 @@ block.pls.result <- block.pls(X, clin, design = "full", near.zero.var=TRUE)
 
 ```
 plotVar(block.pls.result, legend = TRUE, var.names = c(FALSE, FALSE, TRUE), col=c("lightblue","gold","black","red")) 
-ggsave(filename = paste0(basedir,"results/mixomics/females/44females.blockpls.plotvar.png"), width = 1200, height = 1000, units = "px", dpi = 200)
+ggsave(filename = paste0(basedir,"/results/mixomics/females/44females.blockpls.plotvar.png"), width = 1200, height = 1000, units = "px", dpi = 200)
 dev.off()
 # - FM and waist circum on 2 different components, less close than for all 66 patients
 # - FM opposite to sc22 like before
@@ -114,7 +114,7 @@ block.spls.result <- block.spls(X, clin, design = "full",
 
 ```
 plotVar(block.spls.result, legend = TRUE, var.names = c(FALSE, FALSE, TRUE), col=c("lightblue","gold","black","red"))
-ggsave(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotvar.png"), width = 1800, height = 1000, units = "px", dpi = 200)
+ggsave(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotvar.png"), width = 1800, height = 1000, units = "px", dpi = 200)
 dev.off()
 ```
 
@@ -133,7 +133,7 @@ plotIndiv(block.spls.result,
 	  legend.title.pch = "center",
 	  legend = TRUE)
 # no separation by diet or center
-ggsave(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotindiv.png"), width = 1200, height = 1200, units = "px", dpi = 200)
+ggsave(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotindiv.png"), width = 1200, height = 1200, units = "px", dpi = 200)
 dev.off()
 ```
 
@@ -143,11 +143,11 @@ dev.off()
 ## for comp1
 
 ```
-png(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotloadingscomp1.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
+png(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotloadingscomp1.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
 plotLoadings(block.spls.result, block=c(1,2,3), comp = 1, size.names=1000) 
 dev.off()
 # and also checked with the following that sc23 contributed negatively to comp1, like with all 66 patients
-png(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotloadingscomp1.4blocks.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
+png(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotloadingscomp1.4blocks.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
 plotLoadings(block.spls.result, comp = 1, size.names=1000) 
 dev.off()
 ```
@@ -155,11 +155,11 @@ dev.off()
 ## for comp2
 
 ```
-png(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotloadingscomp2.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
+png(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotloadingscomp2.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
 plotLoadings(block.spls.result, block=c(1,2,3), comp = 2, size.names=1000) 
 dev.off()
 # and also checked with the following that sc23 contributed negatively to comp2 (like for 22 males but unlike for all 66 patients for which it contributed positively)
-png(filename = paste0(basedir,"results/mixomics/females/44females.blockspls.plotloadingscomp2.4blocks.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
+png(filename = paste0(basedir,"/results/mixomics/females/44females.blockspls.plotloadingscomp2.4blocks.png"), width = 1200, height = 1200, units = "px", pointsize = 25)
 plotLoadings(block.spls.result, comp = 2, size.names=1000) 
 dev.off()
 ```
@@ -170,11 +170,11 @@ Here many more genes than for males and therefore need to chose more stringent t
 
 
 ```
-network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.75, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"results/mixomics/females/44females.spls.3blocks.network.0.75thresh"))
+network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.75, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"/results/mixomics/females/44females.spls.3blocks.network.0.75thresh"))
 
-network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.8, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"results/mixomics/females/44females.spls.3blocks.network.0.8thresh"))
+network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.8, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"/results/mixomics/females/44females.spls.3blocks.network.0.8thresh"))
 
-net=network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.85, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"results/mixomics/females/44females.spls.3blocks.network.0.85thresh"))
+net=network(block.spls.result, color.node = c("orange","lightblue"), cutoff = 0.85, save = 'jpeg', cex.node.name=0.4, size.node=0.1, name.save = paste0(basedir,"/results/mixomics/females/44females.spls.3blocks.network.0.85thresh"))
 
 ```
 
@@ -201,7 +201,7 @@ head(dfnet)
 # 4 0.6434993
 # 5 0.6434993
 # 6 0.6434993
-write.table(dfnet, file = paste0(basedir,"results/mixomics/females/44females.spls.3blocks.network.0.85thresh.edges.tsv"), sep = "\t", row.names = FALSE, col.names = TRUE, quote = FALSE)
+write.table(dfnet, file = paste0(basedir,"/results/mixomics/females/44females.spls.3blocks.network.0.85thresh.edges.tsv"), sep = "\t", row.names = FALSE, col.names = TRUE, quote = FALSE)
 # from	to	weight	label.color	color	lty	width	label.cex
 # MBD3_long	HBII.52.11_small	-0.893973880695979	black	#009700FF	solid	1	0.643499251881017
 # 117 (8 fields)
@@ -245,7 +245,7 @@ head(d2000)
 # PLEKHM2     0.05965283
 # write in a file
 #################
-write.table(d2000, file = paste0(basedir,"results/mixomics/females/44females.blockspls.long.2000best.comp1.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d2000, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.long.2000best.comp1.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # SPNS1	0.0717776982417986
 # DYRK1B	0.0626166727966375
 # 2000 (2 fields)
@@ -261,7 +261,7 @@ head(d)
 # SCYL3       0
 # FIRRM       0
 # FGR         0
-write.table(d, file = paste0(basedir,"results/mixomics/females/44females.blockspls.long.allgn.comp1.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.long.allgn.comp1.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # TSPAN6	0
 # TNMD	0
 # 13682 (2 fields)
@@ -303,7 +303,7 @@ d20
 
 # write in a file
 #################
-write.table(d20, file = paste0(basedir,"results/mixomics/females/44females.blockspls.small.20best.comp1.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d20, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.small.20best.comp1.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # HBII.52.11	0.472443013725201
 # HBII.52.29	0.472443013725201
 # 20 (2 fields)
@@ -320,7 +320,7 @@ head(d)
 # hsa.let.7b.5p         0
 # hsa.let.7b.3p         0
 # hsa.let.7c.5p         0
-write.table(d, file = paste0(basedir,"results/mixomics/females/44females.blockspls.small.allgn.comp1.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.small.allgn.comp1.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # hsa.let.7a.5p	0
 # hsa.let.7a.3p	0
 # 6609 (2 fields)
@@ -352,7 +352,7 @@ head(d2000)
 # REEP6       0.06861863
 # write in a file
 #################
-write.table(d2000, file = paste0(basedir,"results/mixomics/females/44females.blockspls.long.2000best.comp2.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d2000, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.long.2000best.comp2.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # TSPO	0.0781382367428622
 # DENND3	0.0741551280439112
 # 2000 (2 fields)
@@ -368,7 +368,7 @@ head(d)
 # SCYL3       0
 # FIRRM       0
 # FGR         0
-write.table(d, file = paste0(basedir,"results/mixomics/females/44females.blockspls.long.allgn.comp2.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.long.allgn.comp2.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # TSPAN6	0
 # TNMD	0
 # 13682 (2 fields)
@@ -410,7 +410,7 @@ d20
 
 # write in a file
 #################
-write.table(d20, file = paste0(basedir,"results/mixomics/females/44females.blockspls.small.20best.comp2.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d20, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.small.20best.comp2.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # hsa.miR.103a.3p	0.591631872841835
 # hsa.miR.93.5p	0.44263745738729
 # 20 (2 fields)
@@ -426,7 +426,7 @@ head(d)
 # hsa.let.7b.5p         0
 # hsa.let.7b.3p         0
 # hsa.let.7c.5p         0
-write.table(d, file = paste0(basedir,"results/mixomics/females/44females.blockspls.small.allgn.comp2.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
+write.table(d, file = paste0(basedir,"/results/mixomics/females/44females.blockspls.small.allgn.comp2.signed.tsv"), sep = "\t", row.names = TRUE, col.names = FALSE, quote = FALSE)
 # hsa.let.7a.5p	0
 # hsa.let.7a.3p	0
 # 6609 (2 fields)

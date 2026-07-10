@@ -14,7 +14,7 @@ In particular this project generated at the three above mentionned time points C
 
 On the other hand, a recent predictor of 10 year cardiovascular risk, called SCORE2, was developped taking into account anthropomorphic variables such as sex, age, region and smooking status, and clinical variables such as systolic blood pressure, fasting cholesterol and fasting HDL. Following the formula indicated [here](https://www.mdcalc.com/calc/10499/systematic-coronary-risk-evaluation-score2#when-to-use) we developed a python program to compute the SCORE2 for any individual [here](https://gitlab.com/SarahDjebali/l2_juliette_score2).
 
-The idea of the diogenes project data re-analysis, is to see how the evolution of long and small gene expression and the evolution of different clinical variables (Fat Mass, Waist circonference, CRP, ISI-Matsuda, adiponectin) after LCD co-vary together and are associated to SCORE2 at CID3.
+The idea of the diogenes project data re-analysis, is to see how the evolution of long and small gene expression in adipose tissue, and the evolution of different clinical variables (Fat Mass, Waist circonference, CRP, ISI-Matsuda, adiponectin) after LCD co-vary together and are associated to SCORE2 at CID3.
 
 For this we used [mixomics](https://mixomics.org/) and in particular the block (sparse) PLS function to take as input three blocks of data:
 - delta expression of long genes between CID2 and CID3
@@ -41,11 +41,16 @@ More precisely the analyses were done in the following order:
 
 
 Note that: 
-- there are 11 files in the `data` directory that were obtained beforehand:
-  - `patients_with_quantseqexpr_cid23.txt` which is a 1 column file without header that includes the ids (with `_`) of the patients with quantseq expression at cid2 and 3 
-  - `cleaned_count.patientsok.cid23.okheader.tsv.gz` which is a `tsv` file with header that has for each gene (in row) and each cid2 and cid3 experiment (in column, provided with the patient id and the cid number), the raw quantseq read count for the gene in the experiment
-  - `quantseq.wo27patients.cid23.lid.init.forde.tsv` which is a `tsv` file of 2 columns without header that gives the correspondance between old (like `10052_2`) and new (like `cid2_rep1`) for quantseq samples at cid2 and 3
+- patient ids are usually in the form: `center <delim> subjectid <delim> sex` where delim is either `-` or `_`
+- sample ids are usually in the form : `patientid <delim> cidno` where delim is either `-` or `_`
+- there are 13 files in the `data` directory that were obtained beforehand and that are needed for the whole process:
+  - `patients_with_quantseqexpr_cid23.txt` which is a 1 column file without header that includes the ids (with `_`) of the patients with quantseq long gene expression at cid2 and cid3 
+  - `patients_with_mirnaexpr_cid23.txt` which is a 1 column file without header that includes the ids (with `_`) of the patients with small rna array expression at cid2 and cid3
+  - `cleaned_count.patientsok.cid23.okheader.tsv.gz` which is a `tsv.gz` file with header that has for each long gene (in row) and each cid2 and cid3 experiment (in column, provided with the patient id and the cid number), the raw quantseq read count for the gene in the experiment
+  - `DiOGenes_microRNA_Arrays_data_allcids.tsv.gz` which is a `tsv.gz` file with header that has for each small gene (in row) its expression in the different samples (in columns, with `-` in id)
+  - `quantseq.wo27patients.cid23.lid.init.forde.tsv` which is a `tsv` file of 2 columns without header that gives the correspondance between old (like `10052_2`) and new (like `cid2_rep1`) for quantseq samples at cid2 and cid3
   - `622.subjects.metadata.tsv` which is a `tsv` file with header that has basic information about the initial patients
+  - `622.subjects.phenotypes.okheader.tsv` whis is a `tsv` file with header that has all initial clinical data on all the patients
   - `patientsok_clinical.tsv` which is a `tsv` file with header that has for each patient with all necessary clinical data as rows the different clinical data
   - `smallrna.id.simpleid.tsv` which is a tsv file of 2 columns without header that gives the correspondance between long and small small gene ids
   - `miRTarBase_MTI.tsv.gz` which is the mirtarbase mirna-gene links 
@@ -68,7 +73,7 @@ module load statistics/R/4.3.1
 
 **To be done**
 
-# Making a matrix of long gene expession differences between cid2 and cid3
+# Matrix of long gene expession difference between cid2 and cid3
 
 This includes:
 - normalisation of long gene expression across all cid2 and cid3 quantseq experiments
@@ -78,6 +83,21 @@ This includes:
 Look in `$basedir/scripts/long/long.gene.matrix.md`
 
 Results are stored in `$basedir/results/long`
+
+# Matrix of small gene expression difference between cid2 and cid3
+
+Look in `$basedir/scripts/small/small.gene.matrix.md`
+
+Results are stored in `$basedur/results/small`
+
+# Matrix of clinical variable difference between cid2 and cid3
+
+It involves filtering, formatting, scaling and computing normalised delta of clinical variables
+
+Look in `$basedir/scripts/clinical/clinical.data.matrix.md`
+
+Results are stored in `$basedir/results/clinical`
+
 
 # Formatting and gathering long and small gene delta expressions and clinical data
 

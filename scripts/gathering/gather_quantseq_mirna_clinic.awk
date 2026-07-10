@@ -3,7 +3,7 @@
 # - a fileRef0 tsv file with header of unscaled anthropomorphic and clinical data about patients whose ids are in column 1 (- in id)
 # - a fileRef1 tsv file with header of patients (col1, _ in id) with normalised long gene expression difference between cid2 and cid3 ((cid3-cid2)/(cid2+1e-3))
 # - a fileRef2 tsv file with header of patients (col1, _ in id) with normalised small gene expression difference between cid2 and cid3 ((cid3-cid2)/cid2)
-# - a main input file with the scaled clinical data for patients whose id is with - and in column 1
+# - a main input tsv file with header that has the scaled clinical data for patients whose id is with - and in column 1
 # Produces:
 # -  a tsv file with header that gathers unscaled anthropomorphic information, norm delta expr of long, norm delta expr of small and scaled clinical data
 #    but just for patients with no NA in those (also homogeneises the patients' ids since with - in clinical and with _ in expression data)

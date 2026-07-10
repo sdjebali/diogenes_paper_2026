@@ -147,7 +147,7 @@ and that we gzip since it is very big.
 Here we want to:
 
 - have an identifier like in clinvar = 5-036-2-1 = in center 5, person 036 of female sex at cid 1 
-- add one column for the cid no, the gender no, the age, the center id, the subject id and the diet
+- add one column for the cid no, the gender no, the age, the center, the subject id and the diet no
 
 The correspondance file between the old and the new names of the quantseq samples is like this:
 
