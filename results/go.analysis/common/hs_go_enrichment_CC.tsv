@@ -1,0 +1,8 @@
+GO.ID	Term	Annotated	Significant	Expected	pval
+GO:0044305	calyx_of_Held	10	3	0.28	0.0024
+GO:0097431	mitotic_spindle_pole	34	5	0.97	0.0025
+GO:1990498	mitotic_spindle_microtubule	11	3	0.31	0.0032
+GO:0005654	nucleoplasm	3290	124	93.57	0.0039
+GO:0030905	retromer,_tubulation_complex	4	2	0.11	0.0047
+GO:0016604	nuclear_body	699	33	19.88	0.0063
+GO:0000159	protein_phosphatase_type_2A_complex	16	3	0.46	0.0097

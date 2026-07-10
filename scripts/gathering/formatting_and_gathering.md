@@ -1,6 +1,7 @@
 # Formatting and gathering long and small gene delta expressions and clinical data
 
-## Ask for the necesary computing resources
+## Ask for the necesary computing resources on the slurm cluster
+
 ```
 srun --x11 --mem=8G --time=10:00:00 --pty bash
 basedir=~/bridge/workspace/sdjebali/papers/diogenes_paper_2026
@@ -14,40 +15,40 @@ Notes:
 - need the initial clinical file in addition to the scaled clinical file, to have the non scaled anthropomorphic variables (sex, age, ...)
 
 Input files are:
-- a `tsv` file with header of unscaled anthropomorphic and clinical data about patients whose ids are in column 1 (- in id)
+- a `tsv` file with header of unscaled anthropomorphic and clinical data about patients whose ids are in column 1 (`-` in id)
 ```
 # subjid	center	sex	diet	age	cid2.sc2	cid3.sc2	norm.sc2.diff.23	cid2.fm	cid3.fm	norm.fm.diff.23	cid2.wstcir	cid3.wstcir	norm.wstcir.diff.23	cid2.matsuda	cid3.matsuda	norm.matsuda.diff.23	cid2.crp	cid3.crp	norm.crp.diff.23	cid2.adipo	cid3.adipo	norm.adipo.diff.23
 # 5-018-2	5	2	1	44	0.9046712451030947	1.1306941983805552	0.24984	34.5	33.40000153	-0.031884	85.85	86.25	0.00465929	11.35015392	12.32283783	0.0856979	0.949999988	0.470999986	-0.504211	9.098378181	12.54714584	0.379053
 # 216 (23 fields)
 ```
-- a `tsv` file with header of patients (col1, _ in id) with normalised long gene expression difference between cid2 and cid3 ((cid3-cid2)/(cid2+1e-3))
+- a `tsv` file with header of patients (col1, `_` in id) with normalised long gene expression difference between cid2 and cid3 ((cid3-cid2)/(cid2+1e-3))
 ```
 # patient	ENSG00000000003	ENSG00000000005	ENSG00000000419	...	ENSG00000283078	ENSG00000283632	ENSG00000283633
 # 2_001_2	0.300355	-0.411881	0.309421	...	NA	2.12952	-0.799337
 # 144 (13683 fields)
 ```
-- a `tsv` file with header of patients (col1, _ in id) with normalised small gene expression difference between cid2 and cid3 ((cid3-cid2)/cid2)
+- a `tsv` file with header of patients (col1, `_` in id) with normalised small gene expression difference between cid2 and cid3 ((cid3-cid2)/cid2)
 ``` 
 # patient	hsa-let-7a-5p.MIMAT0000062_st	hsa-let-7a-3p.MIMAT0004481_st	hsa-let-7a-2-3p.MIMAT0010195_st	...	gi:555853.gi555853_copy7_st	gi:555853.gi555853_copy8_st	gi:555853.gi555853_copy9_st
 # 2_001_2	0.119966	0.00173605	-0.0171799	...	-0.0097605	-0.0524913	-0.0904286
 # 164 (6610 fields)
 ```
-- a main input `tsv` file with header that has the scaled clinical data for patients whose id is with - and in column 1
+- a main input `tsv` file with header that has the scaled clinical data for patients whose id is with `-` and in column 1
 ``` 
 # SUBJID	center	sex	diet	age	cid2.sc2	cid3.sc2	norm.sc2.diff.23	cid2.fm	cid3.fm	norm.fm.diff.23	cid2.wstcir	cid3.wstcir	norm.wstcir.diff.23	cid2.matsuda	cid3.matsuda	norm.matsuda.diff.23	cid2.crp	cid3.crp	norm.crp.diff.23	cid2.adipo	cid3.adipo	norm.adipo.diff.23
 # 5-018-2	0.262457143888782	0.737712347812099	-1.49870274429222	0.317715343088411	-0.531108172816617	-0.415469901153674	0.693037740366694	-0.20621546022137	-0.221290223789479	-0.094325032741949	-1.09405198982156	-1.03494160476201	0.0642783206057395	1.1031069033284	1.4750301076408	0.233850980752308	-0.716646859325442	-0.871354249622079	-0.454630672558315	0.0434144458381082	0.486907426321029	0.167906168851558
 # 216 (23 fields) 
 ```  
 
-And the process is the following (need to gunzip the input files before run the process):
+And the process is the following (make sure to **gunzip** the two big long and small expression input files before running the process):
 ```
 cd $basedir/results/gathering
+gunzip $basedir/results/long/patients_with_quantseqexpr_cid23_normgnexprdiff23.tsv.gz
+gunzip $basedir/results/small/patients_with_mirnaexpr_cid23_normgnexprdiff23.tsv.gz
 pgm=$basedir/scripts/gathering/gather_quantseq_mirna_clinic.awk
-time awk -v fileRef0=$basedir/results/clinical/subjid.center.sex.diet.age.sc2.fm.wstcir.matsuda.crp.adipo.cid2.3.normdiff23.tsv 
--v fileRef1=$basedir/results/long/patients_with_quantseqexpr_cid23_normgnexprdiff23.tsv 
--v fileRef2=$basedir/results/small/patients_with_mirnaexpr_cid23_normgnexprdiff23.tsv -f $pgm 
-$basedir/results/clinical/215.subjects.cid2.3.23.phenotypes.centeredscaled.tsv 
-> 66patients.baseclin.quantseq.mirna.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv
+time awk -v fileRef0=$basedir/results/clinical/subjid.center.sex.diet.age.sc2.fm.wstcir.matsuda.crp.adipo.cid2.3.normdiff23.tsv -v fileRef1=$basedir/results/long/patients_with_quantseqexpr_cid23_normgnexprdiff23.tsv -v fileRef2=$basedir/results/small/patients_with_mirnaexpr_cid23_normgnexprdiff23.tsv -f $pgm $basedir/results/clinical/215.subjects.cid2.3.23.phenotypes.centeredscaled.tsv > 66patients.baseclin.quantseq.mirna.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv
+gzip $basedir/results/long/patients_with_quantseqexpr_cid23_normgnexprdiff23.tsv
+gzip $basedir/results/small/patients_with_mirnaexpr_cid23_normgnexprdiff23.tsv
 ```
 
 and has produced a file like this:
@@ -81,11 +82,11 @@ Input files are like this:
 
 And the process is the following:
 ```
-cd $basedir/results
+cd $basedir/results/gathering
 pgm=$basedir/scripts/gathering/gnid2gnname.and.clean.diogenes.matrix.awk
 ouruniv=$basedir/data/block.spls.quant.allgn.id.bt.name.tsv
 small=$basedir/data/smallrna.id.simpleid.tsv
-time awk -v fileRef1=$ouruniv -v fileRef2=$small -f $pgm gathering/66patients.baseclin.quantseq.mirna.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv > 66patients.baseclin.quantseqgnname.mirnasimpleid.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv
+time awk -v fileRef1=$ouruniv -v fileRef2=$small -f $pgm 66patients.baseclin.quantseq.mirna.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv > 66patients.baseclin.quantseqgnname.mirnasimpleid.fm.wstcir.matsuda.crp.adipo.normdiffcid23.sc2.cid2.cid3.delta.tsv
 ```
 
 that has produced a file formatted like this for `mixomics`:

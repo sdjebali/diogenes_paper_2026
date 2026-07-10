@@ -1,0 +1,69 @@
+GO.ID	Term	Annotated	Significant	Expected	pval	ontology
+GO:0006002	fructose 6-phosphate metabolic process	9	4	0.26	7.5e-05	BP
+GO:0046324	regulation of glucose import	35	6	1.01	8e-04	BP
+GO:1904059	regulation of locomotor rhythm	2	2	0.06	0.00082	BP
+GO:0031929	TOR signaling	144	10	4.14	0.00114	BP
+GO:0006112	energy reserve metabolic process	73	7	2.1	0.00169	BP
+GO:0048015	phosphatidylinositol-mediated signaling	20	4	0.57	0.00224	BP
+GO:0007599	hemostasis	157	10	4.51	0.00236	BP
+GO:0050692	DNA binding domain binding	3	2	0.08	0.0024	MF
+GO:0044305	calyx of Held	10	3	0.28	0.0024	CC
+GO:0060129	thyroid-stimulating hormone-secreting cell differentiation	3	2	0.09	0.00242	BP
+GO:0001878	response to yeast	3	2	0.09	0.00242	BP
+GO:0075522	IRES-dependent viral translational initiation	10	3	0.29	0.00242	BP
+GO:0046325	negative regulation of glucose import	10	3	0.29	0.00242	BP
+GO:0097431	mitotic spindle pole	34	5	0.97	0.0025	CC
+GO:0001578	microtubule bundle formation	45	6	1.29	0.00266	BP
+GO:0004879	nuclear receptor activity	35	5	0.99	0.0028	MF
+GO:1990498	mitotic spindle microtubule	11	3	0.31	0.0032	CC
+GO:0000244	spliceosomal tri-snRNP complex assembly	11	3	0.32	0.00326	BP
+GO:0106222	lncRNA binding	23	4	0.65	0.0036	MF
+GO:0032570	response to progesterone	23	4	0.66	0.00383	BP
+GO:0005654	nucleoplasm	3290	124	93.57	0.0039	CC
+GO:0007179	transforming growth factor beta receptor signaling pathway	164	8	4.71	0.0044	BP
+GO:0044323	retinoic acid-responsive element binding	4	2	0.11	0.0046	MF
+GO:1990460	leptin receptor binding	4	2	0.11	0.0046	MF
+GO:0140238	presynaptic endocytosis	64	7	1.84	0.00464	BP
+GO:0030905	retromer, tubulation complex	4	2	0.11	0.0047	CC
+GO:0051156	glucose 6-phosphate metabolic process	21	3	0.6	0.00473	BP
+GO:0061431	cellular response to methionine	4	2	0.11	0.00475	BP
+GO:0048550	negative regulation of pinocytosis	4	2	0.11	0.00475	BP
+GO:1904761	negative regulation of myofibroblast differentiation	4	2	0.11	0.00475	BP
+GO:0044860	protein localization to plasma membrane raft	4	2	0.11	0.00475	BP
+GO:0061621	canonical glycolysis	13	3	0.37	0.00541	BP
+GO:0006468	protein phosphorylation	665	29	19.1	0.00566	BP
+GO:0016604	nuclear body	699	33	19.88	0.0063	CC
+GO:0004622	lysophospholipase activity	14	3	0.4	0.0065	MF
+GO:0051225	spindle assembly	99	10	2.84	0.0066	BP
+GO:0071391	cellular response to estrogen stimulus	14	3	0.4	0.00674	BP
+GO:0090235	regulation of metaphase plate congression	14	3	0.4	0.00674	BP
+GO:0043539	protein serine/threonine kinase activator activity	60	6	1.7	0.0068	MF
+GO:0003723	RNA binding	1330	60	37.65	0.007	MF
+GO:1902895	positive regulation of miRNA transcription	43	5	1.23	0.00743	BP
+GO:0004711	ribosomal protein S6 kinase activity	166	11	4.7	0.0075	MF
+GO:0004676	3-phosphoinositide-dependent protein kinase activity	166	11	4.7	0.0075	MF
+GO:0004677	DNA-dependent protein kinase activity	166	11	4.7	0.0075	MF
+GO:0035979	histone H2AXS139 kinase activity	166	11	4.7	0.0075	MF
+GO:0140855	histone H3S57 kinase activity	166	11	4.7	0.0075	MF
+GO:0035175	histone H3S10 kinase activity	166	11	4.7	0.0075	MF
+GO:0140823	histone H2BS36 kinase activity	166	11	4.7	0.0075	MF
+GO:0072354	histone H3T3 kinase activity	166	11	4.7	0.0075	MF
+GO:0072371	histone H2AS121 kinase activity	166	11	4.7	0.0075	MF
+GO:1990244	histone H2AT120 kinase activity	166	11	4.7	0.0075	MF
+GO:0044022	histone H3S28 kinase activity	166	11	4.7	0.0075	MF
+GO:0044023	histone H4S1 kinase activity	166	11	4.7	0.0075	MF
+GO:0044024	histone H2AS1 kinase activity	166	11	4.7	0.0075	MF
+GO:0044025	histone H2BS14 kinase activity	166	11	4.7	0.0075	MF
+GO:0072518	Rho-dependent protein serine/threonine kinase activity	166	11	4.7	0.0075	MF
+GO:0004694	eukaryotic translation initiation factor 2alpha kinase activity	166	11	4.7	0.0075	MF
+GO:0017020	myosin phosphatase regulator activity	5	2	0.14	0.0075	MF
+GO:0044387	negative regulation of protein kinase activity by regulation of protein phosphorylation	5	2	0.14	0.00776	BP
+GO:2000727	positive regulation of cardiac muscle cell differentiation	5	2	0.14	0.00776	BP
+GO:0032355	response to estradiol	61	6	1.75	0.00786	BP
+GO:0004679	AMP-activated protein kinase activity	167	11	4.73	0.0079	MF
+GO:0140857	histone H3T45 kinase activity	167	11	4.73	0.0079	MF
+GO:0035402	histone H3T11 kinase activity	168	11	4.76	0.0082	MF
+GO:0035403	histone H3T6 kinase activity	168	11	4.76	0.0082	MF
+GO:0060340	positive regulation of type I interferon-mediated signaling pathway	15	3	0.43	0.00825	BP
+GO:0000159	protein phosphatase type 2A complex	16	3	0.46	0.0097	CC
+GO:0002092	positive regulation of receptor internalization	16	3	0.46	0.00994	BP

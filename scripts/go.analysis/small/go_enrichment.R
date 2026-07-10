@@ -5,14 +5,14 @@ params <- list(
     ensembl_version = 114,
     algorithm = "weight01",
     statistic = "fisher",
-    background = "/work/project/bridge/workspace/sdjebali/diogenes/data/block.spls.mirna.allgn.targets.expr.gnid.txt",
-    selection = "/work/project/bridge/workspace/sdjebali/diogenes/results/go.analysis/small/females/small.20best.comp1.alluniqmirtarbasetargetgenes.functional.expressed.ensid.txt",
+    background = "/home/sdjebali/bridge/workspace/sdjebali/papers/diogenes_paper_2026/data/block.spls.mirna.allgn.targets.expr.gnid.txt",
+    selection = "/home/sdjebali/bridge/workspace/sdjebali/papers/diogenes_paper_2026/results/go.analysis/small/small.20best.comp1.alluniqmirtarbasetargetgenes.functional.expressed.ensid.txt",
     hsa_orthology = FALSE,
-    outprefix = "/work/project/bridge/workspace/sdjebali/diogenes/results/go.analysis/small/females/hs_go_enrichment_female",
+    outprefix = "/home/sdjebali/bridge/workspace/sdjebali/papers/diogenes_paper_2026/results/go.analysis/small/hs_go_enrichment",
     pval_thr = 0.01  
     )
 quarto::quarto_render(
-    input = "/work/project/bridge/workspace/sdjebali/diogenes/scripts/go.analysis/small/females/functional_enrichment_analysis.qmd",    
+    input = "/home/sdjebali/bridge/workspace/sdjebali/papers/diogenes_paper_2026/scripts/go.analysis/small/functional_enrichment_analysis.qmd",    
     execute_params = params,
 )
 

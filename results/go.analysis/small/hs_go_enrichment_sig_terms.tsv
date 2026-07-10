@@ -1,0 +1,90 @@
+GO.ID	Term	Annotated	Significant	Expected	pval	ontology
+GO:0000978	RNA polymerase II cis-regulatory region sequence-specific DNA binding	668	165	115.42	5e-06	MF
+GO:0045944	positive regulation of transcription by RNA polymerase II	854	192	147.92	9.3e-06	BP
+GO:0005654	nucleoplasm	3290	654	566.55	0.00011	CC
+GO:1902895	positive regulation of miRNA transcription	43	18	7.45	0.00014	BP
+GO:0000122	negative regulation of transcription by RNA polymerase II	660	152	114.32	0.00015	BP
+GO:0071944	cell periphery	3105	521	534.69	0.00036	CC
+GO:0005829	cytosol	4051	766	697.59	0.00038	CC
+GO:0060325	face morphogenesis	22	11	3.81	0.00044	BP
+GO:0061621	canonical glycolysis	13	8	2.25	0.00045	BP
+GO:0071385	cellular response to glucocorticoid stimulus	39	15	6.76	0.00048	BP
+GO:0033572	transferrin transport	6	5	1.04	8e-04	BP
+GO:0006207	'de novo' pyrimidine nucleobase biosynthetic process	6	5	1.04	8e-04	BP
+GO:1990090	cellular response to nerve growth factor stimulus	32	13	5.54	0.00081	BP
+GO:0007056	spindle assembly involved in female meiosis	7	5	1.21	9e-04	BP
+GO:0014834	skeletal muscle satellite cell maintenance involved in skeletal muscle regeneration	4	4	0.69	9e-04	BP
+GO:0006225	UDP biosynthetic process	4	4	0.69	9e-04	BP
+GO:0006606	protein import into nucleus	129	34	22.34	0.00091	BP
+GO:0071364	cellular response to epidermal growth factor stimulus	38	15	6.58	0.00101	BP
+GO:0071013	catalytic step 2 spliceosome	79	21	13.6	0.00112	CC
+GO:0140791	histone H2AXS140 phosphatase activity	62	21	10.71	0.0012	MF
+GO:0180004	RNA polymerase II CTD heptapeptide repeat Y1 phosphatase activity	62	21	10.71	0.0012	MF
+GO:0180005	RNA polymerase II CTD heptapeptide repeat T4 phosphatase activity	62	21	10.71	0.0012	MF
+GO:0180006	RNA polymerase II CTD heptapeptide repeat S2 phosphatase activity	62	21	10.71	0.0012	MF
+GO:0180007	RNA polymerase II CTD heptapeptide repeat S5 phosphatase activity	62	21	10.71	0.0012	MF
+GO:0180008	RNA polymerase II CTD heptapeptide repeat S7 phosphatase activity	62	21	10.71	0.0012	MF
+GO:1990439	MAP kinase serine/threonine phosphatase activity	62	21	10.71	0.0012	MF
+GO:0033192	calmodulin-dependent protein phosphatase activity	62	21	10.71	0.0012	MF
+GO:0017018	myosin phosphatase activity	62	21	10.71	0.0012	MF
+GO:0005797	Golgi medial cisterna	9	6	1.55	0.00135	CC
+GO:0006002	fructose 6-phosphate metabolic process	9	6	1.56	0.0014	BP
+GO:0016604	nuclear body	699	151	120.37	0.00156	CC
+GO:0007595	lactation	25	11	4.33	0.00169	BP
+GO:0032481	positive regulation of type I interferon production	63	16	10.91	0.00204	BP
+GO:0003682	chromatin binding	439	104	75.85	0.0025	MF
+GO:0043066	negative regulation of apoptotic process	604	127	104.62	0.00257	BP
+GO:2000767	positive regulation of cytoplasmic translation	13	7	2.25	0.003	BP
+GO:0034122	negative regulation of toll-like receptor signaling pathway	13	7	2.25	0.003	BP
+GO:0032570	response to progesterone	23	10	3.98	0.00304	BP
+GO:0001228	DNA-binding transcription activator activity, RNA polymerase II-specific	253	61	43.71	0.0032	MF
+GO:0033077	T cell differentiation in thymus	68	20	11.78	0.00349	BP
+GO:0097708	intracellular vesicle	1683	296	289.82	0.00375	CC
+GO:0070937	CRD-mediated mRNA stability complex	5	4	0.86	0.00378	CC
+GO:0071598	neuronal ribonucleoprotein granule	5	4	0.86	0.00378	CC
+GO:1904894	positive regulation of receptor signaling pathway via STAT	27	9	4.68	0.00386	BP
+GO:0060430	lung saccule development	6	5	1.04	0.00386	BP
+GO:0042482	positive regulation of odontogenesis	7	5	1.21	0.00386	BP
+GO:0090235	regulation of metaphase plate congression	14	6	2.42	0.00386	BP
+GO:0002502	peptide antigen assembly with MHC class I protein complex	5	4	0.87	0.00387	BP
+GO:0120162	positive regulation of cold-induced thermogenesis	72	22	12.47	0.00404	BP
+GO:0030522	intracellular receptor signaling pathway	299	69	51.79	0.0042	BP
+GO:0050821	protein stabilization	192	48	33.26	0.00422	BP
+GO:0008284	positive regulation of cell population proliferation	782	176	135.45	0.00472	BP
+GO:0035198	miRNA binding	28	11	4.84	0.0048	MF
+GO:0002062	chondrocyte differentiation	82	19	14.2	0.00494	BP
+GO:0046977	TAP binding	7	4	1.21	0.0051	MF
+GO:0005853	eukaryotic translation elongation factor 1 complex	3	3	0.52	0.0051	CC
+GO:2001234	negative regulation of apoptotic signaling pathway	182	35	31.52	0.00512	BP
+GO:1990428	miRNA transport	3	3	0.52	0.00519	BP
+GO:0044205	'de novo' UMP biosynthetic process	3	3	0.52	0.00519	BP
+GO:0001922	B-1 B cell homeostasis	3	3	0.52	0.00519	BP
+GO:1905460	negative regulation of vascular associated smooth muscle cell apoptotic process	3	3	0.52	0.00519	BP
+GO:0001578	microtubule bundle formation	45	16	7.79	0.00542	BP
+GO:1990498	mitotic spindle microtubule	11	6	1.89	0.00543	CC
+GO:0060020	Bergmann glial cell differentiation	8	5	1.39	0.00546	BP
+GO:0006338	chromatin remodeling	714	157	123.67	0.00547	BP
+GO:0009410	response to xenobiotic stimulus	231	56	40.01	0.00554	BP
+GO:0098761	cellular response to interleukin-7	15	7	2.6	0.00559	BP
+GO:0045296	cadherin binding	259	60	44.75	0.0056	MF
+GO:0045184	establishment of protein localization	1276	246	221.01	0.00619	BP
+GO:0070059	intrinsic apoptotic signaling pathway in response to endoplasmic reticulum stress	55	14	9.53	0.00626	BP
+GO:0031462	Cul2-RING ubiquitin ligase complex	18	8	3.1	0.00651	CC
+GO:0005158	insulin receptor binding	18	8	3.11	0.0066	MF
+GO:0046332	SMAD binding	66	20	11.4	0.0067	MF
+GO:0003725	double-stranded RNA binding	64	21	11.06	0.0068	MF
+GO:0030308	negative regulation of cell growth	117	29	20.27	0.00707	BP
+GO:0007179	transforming growth factor beta receptor signaling pathway	164	49	28.41	0.00723	BP
+GO:1900227	positive regulation of NLRP3 inflammasome complex assembly	22	9	3.81	0.00787	BP
+GO:0097718	disordered domain specific binding	26	10	4.49	0.0084	MF
+GO:0030511	positive regulation of transforming growth factor beta receptor signaling pathway	26	10	4.5	0.00857	BP
+GO:0031267	small GTPase binding	225	53	38.88	0.0093	MF
+GO:0001227	DNA-binding transcription repressor activity, RNA polymerase II-specific	176	43	30.41	0.0095	MF
+GO:0021983	pituitary gland development	16	8	2.77	0.00953	BP
+GO:0071456	cellular response to hypoxia	108	27	18.71	0.00965	BP
+GO:0001701	in utero embryonic development	294	69	50.92	0.0097	BP
+GO:0044344	cellular response to fibroblast growth factor stimulus	103	26	17.84	0.00979	BP
+GO:0140545	ATP-dependent protein disaggregase activity	6	4	1.04	0.0099	MF
+GO:0010997	anaphase-promoting complex binding	6	4	1.04	0.0099	MF
+GO:0036302	atrioventricular canal development	10	5	1.73	0.01	BP
+GO:0042826	histone deacetylase binding	91	25	15.72	0.01	MF

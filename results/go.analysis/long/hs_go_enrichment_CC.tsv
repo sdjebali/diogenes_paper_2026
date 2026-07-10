@@ -1,0 +1,13 @@
+GO.ID	Term	Annotated	Significant	Expected	pval
+GO:0070062	extracellular_exosome	1581	304	240.86	2.3e-06
+GO:0022625	cytosolic_large_ribosomal_subunit	52	22	7.92	2.4e-06
+GO:0045271	respiratory_chain_complex_I	39	15	5.94	0.00035
+GO:0005757	mitochondrial_permeability_transition_pore_complex	6	5	0.91	0.00043
+GO:0005925	focal_adhesion	380	81	57.89	0.00082
+GO:0030027	lamellipodium	167	38	25.44	0.00112
+GO:0005829	cytosol	4546	767	692.58	0.0012
+GO:0022627	cytosolic_small_ribosomal_subunit	38	13	5.79	0.00294
+GO:0097431	mitotic_spindle_pole	36	12	5.48	0.00535
+GO:0045259	proton-transporting_ATP_synthase_complex	19	10	2.89	0.00596
+GO:0045202	synapse	1083	162	164.99	0.00601
+GO:0005743	mitochondrial_inner_membrane	437	87	66.58	0.00849

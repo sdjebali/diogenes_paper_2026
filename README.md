@@ -61,7 +61,7 @@ Note that:
 
 I am working on the genotoul slurm cluster, on an `R` environment managed by collaborators but the versions of the packages used are provided at the end of the R reports.
 
-Here on the cluster, I am getting an interactive node for 10 hours with 8G of ram, setting the base directory (for instance this repo) and then loading the module to get `R` version 4.3.1:
+Here on the cluster, I am getting an interactive node for 10 hours with 8G of ram, setting the base directory (for instance this repository) and then loading the module to get `R` version 4.3.1:
 
 ```
 srun --x11 --mem=8G --time=10:00:00 --pty bash

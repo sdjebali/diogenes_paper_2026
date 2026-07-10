@@ -1,0 +1,60 @@
+GO.ID	Term	Annotated	Significant	Expected	pval	ontology
+GO:0002181	cytoplasmic translation	155	50	23.81	4.2e-08	BP
+GO:0003735	structural constituent of ribosome	152	49	23.28	1.2e-07	MF
+GO:0042776	proton motive force-driven mitochondrial ATP synthesis	58	25	8.91	1.4e-06	BP
+GO:0070062	extracellular exosome	1581	304	240.86	2.3e-06	CC
+GO:0022625	cytosolic large ribosomal subunit	52	22	7.92	2.4e-06	CC
+GO:0008137	NADH dehydrogenase (ubiquinone) activity	34	14	5.21	0.00025	MF
+GO:1902600	proton transmembrane transport	144	36	22.12	0.00032	BP
+GO:0045271	respiratory chain complex I	39	15	5.94	0.00035	CC
+GO:0005757	mitochondrial permeability transition pore complex	6	5	0.91	0.00043	CC
+GO:0046933	proton-transporting ATP synthase activity, rotational mechanism	15	8	2.3	7e-04	MF
+GO:0003723	RNA binding	1467	267	224.68	0.00077	MF
+GO:0005925	focal adhesion	380	81	57.89	0.00082	CC
+GO:0006120	mitochondrial electron transport, NADH to ubiquinone	43	15	6.61	0.00098	BP
+GO:0030027	lamellipodium	167	38	25.44	0.00112	CC
+GO:0005829	cytosol	4546	767	692.58	0.0012	CC
+GO:0051225	spindle assembly	113	29	17.36	0.00133	BP
+GO:0045719	negative regulation of glycogen biosynthetic process	7	5	1.08	0.00136	BP
+GO:0097178	ruffle assembly	38	13	5.84	0.00145	BP
+GO:0098586	cellular response to virus	48	16	7.37	0.00152	BP
+GO:0008432	JUN kinase binding	10	6	1.53	0.00154	MF
+GO:0071816	tail-anchored membrane protein insertion into ER membrane	17	8	2.61	0.00202	BP
+GO:0047035	testosterone dehydrogenase (NAD+) activity	5	4	0.77	0.00241	MF
+GO:0061037	negative regulation of cartilage development	22	7	3.38	0.00243	BP
+GO:1990544	mitochondrial ATP transmembrane transport	5	4	0.77	0.00244	BP
+GO:0090235	regulation of metaphase plate congression	14	5	2.15	0.00244	BP
+GO:0051895	negative regulation of focal adhesion assembly	14	7	2.15	0.00253	BP
+GO:0022627	cytosolic small ribosomal subunit	38	13	5.79	0.00294	CC
+GO:0075522	IRES-dependent viral translational initiation	11	6	1.69	0.003	BP
+GO:0046325	negative regulation of glucose import	11	6	1.69	0.003	BP
+GO:0052833	inositol monophosphate 4-phosphatase activity	3	3	0.46	0.00359	MF
+GO:0051306	mitotic sister chromatid separation	50	12	7.68	0.00361	BP
+GO:2000466	negative regulation of glycogen (starch) synthase activity	3	3	0.46	0.00362	BP
+GO:0140021	mitochondrial ADP transmembrane transport	3	3	0.46	0.00362	BP
+GO:1903940	negative regulation of TORC2 signaling	3	3	0.46	0.00362	BP
+GO:2000675	negative regulation of type B pancreatic cell apoptotic process	3	3	0.46	0.00362	BP
+GO:0075342	disruption by symbiont of host cell PML body	3	3	0.46	0.00362	BP
+GO:0030950	establishment or maintenance of actin cytoskeleton polarity	3	3	0.46	0.00362	BP
+GO:0051787	misfolded protein binding	15	7	2.3	0.00404	MF
+GO:0006693	prostaglandin metabolic process	38	10	5.84	0.00412	BP
+GO:0000132	establishment of mitotic spindle orientation	31	11	4.76	0.00471	BP
+GO:0006006	glucose metabolic process	145	28	22.28	0.00472	BP
+GO:0097431	mitotic spindle pole	36	12	5.48	0.00535	CC
+GO:0045259	proton-transporting ATP synthase complex	19	10	2.89	0.00596	CC
+GO:0045202	synapse	1083	162	164.99	0.00601	CC
+GO:0140492	metal-dependent deubiquitinase activity	9	5	1.38	0.00615	MF
+GO:0052650	NADP-retinol dehydrogenase activity	9	5	1.38	0.00615	MF
+GO:0140673	transcription elongation-coupled chromatin remodeling	9	5	1.38	0.00624	BP
+GO:2000378	negative regulation of reactive oxygen species metabolic process	31	11	4.76	0.00632	BP
+GO:0044381	glucose import in response to insulin stimulus	6	4	0.92	0.00642	BP
+GO:1903895	negative regulation of IRE1-mediated unfolded protein response	6	4	0.92	0.00642	BP
+GO:0021680	cerebellar Purkinje cell layer development	21	6	3.23	0.00642	BP
+GO:0042593	glucose homeostasis	173	33	26.58	0.00649	BP
+GO:0031593	polyubiquitin modification-dependent protein binding	55	14	8.42	0.00669	MF
+GO:0042026	protein refolding	26	10	3.99	0.00682	BP
+GO:0051082	unfolded protein binding	100	25	15.32	0.00768	MF
+GO:0000070	mitotic sister chromatid segregation	159	33	24.43	0.00834	BP
+GO:0005743	mitochondrial inner membrane	437	87	66.58	0.00849	CC
+GO:0004602	glutathione peroxidase activity	17	7	2.6	0.00924	MF
+GO:0070300	phosphatidic acid binding	21	8	3.22	0.00938	MF

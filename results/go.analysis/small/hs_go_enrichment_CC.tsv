@@ -1,0 +1,13 @@
+GO.ID	Term	Annotated	Significant	Expected	pval
+GO:0005654	nucleoplasm	3290	654	566.55	0.00011
+GO:0071944	cell_periphery	3105	521	534.69	0.00036
+GO:0005829	cytosol	4051	766	697.59	0.00038
+GO:0071013	catalytic_step_2_spliceosome	79	21	13.6	0.00112
+GO:0005797	Golgi_medial_cisterna	9	6	1.55	0.00135
+GO:0016604	nuclear_body	699	151	120.37	0.00156
+GO:0097708	intracellular_vesicle	1683	296	289.82	0.00375
+GO:0070937	CRD-mediated_mRNA_stability_complex	5	4	0.86	0.00378
+GO:0071598	neuronal_ribonucleoprotein_granule	5	4	0.86	0.00378
+GO:0005853	eukaryotic_translation_elongation_factor_1_complex	3	3	0.52	0.0051
+GO:1990498	mitotic_spindle_microtubule	11	6	1.89	0.00543
+GO:0031462	Cul2-RING_ubiquitin_ligase_complex	18	8	3.1	0.00651
