@@ -12,7 +12,7 @@ In particular this project generated at the three above mentionned time points C
 - expression of small genes (including miRNAs) in adipose tissue using miRNA array
 - clinical data (cholesterol level, CRP, blood pressure, Matsuda, adiponectin, fat mass, BMI, etc) 
 
-On the other hand, a recent predictor of 10 year cardiovascular risk, called SCORE2, was developped taking into account anthropomorphic variables such as sex, age, region and smooking status, and clinical variables such as systolic blood pressure, fasting cholesterol and fasting HDL. Following the formula indicated [here](https://www.mdcalc.com/calc/10499/systematic-coronary-risk-evaluation-score2#when-to-use) we developed a python program to compute the SCORE2 for any individual [here](https://gitlab.com/SarahDjebali/l2_juliette_score2).
+On the other hand, a recent predictor of 10 year cardiovascular risk, called SCORE2, was developped taking into account anthropomorphic variables such as sex, age, region and smooking status, and clinical variables such as systolic blood pressure, fasting cholesterol and fasting HDL. Following the formula indicated [here](https://www.mdcalc.com/calc/10499/systematic-coronary-risk-evaluation-score2#when-to-use) we developed a python program to compute the SCORE2 for any individual (see this repo for the python code).
 
 The idea of the diogenes project data re-analysis, is to see how the evolution of long and small gene expression in adipose tissue, and the evolution of different clinical variables (Fat Mass, Waist circonference, CRP, ISI-Matsuda, adiponectin) after LCD co-vary together and are associated to SCORE2 at CID3.
 
@@ -58,6 +58,7 @@ Note that:
   - `block.spls.quant.allgn.id.bt.name.tsv` which is the same but with ensid, biotype and gene name, to be used in the GO analysis of top spls long genes
   - `block.spls.mirna.allgn.targets.expr.gnid.txt` which is the the universe of 11k expressed long genes also found in mirtarbase (ensids in the 1 column file), to be used in the GO analysis of expressed targets of top spls small genes
   - `block.spls.mirna.allgn.targets.expr.gnname.txt` which is the same but with gene names
+  - `smoking_data.csv` which is the smoking status of the patients at cid1
 
 I am working on the genotoul slurm cluster, on an `R` environment managed by collaborators but the versions of the packages used are provided at the end of the R reports.
 
@@ -69,9 +70,11 @@ basedir=~/bridge/workspace/sdjebali/papers/diogenes_paper_2026
 module load statistics/R/4.3.1
 ``` 
 
-# Score2 computation
+# Score2 computation for each patient and each cid
 
-**To be done**
+Look in:
+- `$basedir/scripts/score2/score2.computation.md` for the score2 computation for each patient and each cid
+- `$basedir/results/score2` for the result files
 
 # Matrix of long gene expession difference between cid2 and cid3
 
