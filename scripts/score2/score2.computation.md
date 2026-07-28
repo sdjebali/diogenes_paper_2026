@@ -1,6 +1,6 @@
-# Score2 computation for each patient and each cid
+# Score2 computation for each patient and each CID
 
-This is to compute the score2 of each patient at each cid:
+This is to compute the score2 of each patient at each CID:
 - cid1: inclusion
 - cid2: after low calorie diet
 - cid3: after dietary intervention
@@ -10,7 +10,7 @@ For this we will be using:
 - the clinical data of the patient (sytosolic blood pressure, fasting total and hdl cholesterols)
 - the smoking status of the person (at cid1 since only time point where available)
 
-## Ask for the necesary computing resources, set working directory and make python3 available
+## Ask for the necesary resources, set working directory and make python3 available
 
 ```
 srun --x11 --mem=8G --time=10:00:00 --pty bash
@@ -18,7 +18,7 @@ basedir=~/bridge/workspace/sdjebali/papers/diogenes_paper_2026
 module load devel/python/Python-3.11.1
 ``` 
 
-## Make a simple smoking status file
+## Make a simple smoking status file for each patient across CIDs
 
 The smoking status file is formatted like this:
 ```
@@ -45,7 +45,7 @@ SUBJID	qdp0220
 1122 (2 fields)
 ```
 
-## Make a simple clinical file
+## Make a simple clinical file for each patient across CIDs
 
 Here we just want a clinical file with sbp and the two cholesterols of interest at the three cids.
 
@@ -56,7 +56,7 @@ And the main clinical file is formatted like this:
 # 623 (67 fields)
 ```
 
-so use this simple `awk` script to keep the columns of interest only:
+so use this simple `Awk` script to keep the columns of interest only:
 ```
 cd $basedir/results/score2
 awk 'BEGIN{OFS="\t"} {print $1, $2, $5, $10, $15, $17, $19, $23, $25, $29, $31}' ../../data/622.subjects.phenotypes.okheader.tsv > simple_clinical_data.tsv
@@ -65,7 +65,7 @@ awk 'BEGIN{OFS="\t"} {print $1, $2, $5, $10, $15, $17, $19, $23, $25, $29, $31}'
 # 623 (11 fields)
 ```
 
-## Make a file with both clinical and smoking status data for each patient
+## Make a file with both clinical and smoking status information across CIDs for each patient
 
 The smoking status file being like this:
 ```
@@ -81,7 +81,7 @@ cd $basedir/scripts/score2
 python3 clinical_smoking_data_merging.py 
 ```
 
-which has produced the file `../../results/score2/clinical_and_smoking_data.tsv` that looks like this:
+which has produced the file called `../../results/score2/clinical_and_smoking_data.tsv` that looks like this:
 
 ```
 SUBJID	Age	cid1.sbp	cid2.sbp	cid3.sbp	cid1.fast.chol	cid1.fast.hdlc	cid2.fast.chol	cid2.fast.hdlc	cid3.fast.chol	cid3.fast.hdlc	qdp0220
@@ -89,27 +89,38 @@ SUBJID	Age	cid1.sbp	cid2.sbp	cid3.sbp	cid1.fast.chol	cid1.fast.hdlc	cid2.fast.ch
 623 (12 fields)
 ```
 
-## Add the region and split the subjid into patient code and sex info
+## Add the region of each patient and split the subjid into patient code and sex
 
 ```
 cd $basedir/scripts/score2
 python3 add_region_and_split_subjid.py
+```
+
+has produced a file called `/../../results/score2/demographic_clinical_smoking_data.tsv` that looks like this:
+```
 # region        code_patient    sex     Age     cid1.sbp        cid2.sbp        cid3.sbp        cid1.fast.chol  cid1.fast.hdlc  cid2.fast.chol     cid2.fast.hdlc  cid3.fast.chol  cid3.fast.hdlc  qdp0220
 # 1     001     2       42      120.5   103     122.5   2.884000063     0.629999995     4.494999886     1.24000001      4.801000118     1.149999976        0
-# 623 (14 fields)r
+# 623 (14 fields)
 ```
 
-## step 5
+## Triplicate the demographic and smoking information of each patient
+
+
+For the script to produce score2 at each cid for each patient, the demographic and smoking information of each patient is triplicated and for each cid the demographic, smoking and clinical information are always provided in the same order.
+
+The command is the following:
+```
+cd $basedir/scripts/score2
+python3 triplicate_demographic_smoking_info.py
+```
+
+has produced a file called `../../results/score2/patient_data_each_cid_for_score2.tsv` that looks like this:
 
 ```
-tableau_total.csv —> tableau_final.py —> tableau_final.csv 
-
-code_patients	sexe	Age	region	qdp0220	cid1.sbp	cid1.fast.chol	cid1.fast.hdlc	sexe_1	Age_1	region_1	qdp0220_1	cid2.sbp	cid2.fast.chol	cid2.fast.hdlc	sexe_2	Age_2region_2	qdp0220_2	cid3.sbp	cid3.fast.chol	cid3.fast.hdlc
-001	2	42	1	0	120.5	2.884000063	0.629999995	2	42	1	0	103	4.494999886	1.24000001	2	42	1	0	122.5	4.801000118	1.149999976
-623 (22 fields)  
+# code_patient	sex	Age	region	qdp0220	cid1.sbp	cid1.fast.chol	cid1.fast.hdlc	sex_1	Age_1	region_1	qdp0220_1	cid2.sbp	cid2.fast.chol	cid2.fast.hdlc	sex_2	Age_2region_2	qdp0220_2	cid3.sbp	cid3.fast.chol	cid3.fast.hdlc
+# 001	2	42	1	0	120.5	2.884000063	0.629999995	2	42	1	0	103	4.494999886	1.24000001	2	42	1	0	122.5	4.801000118	1.149999976
+# 623 (22 fields) 
 ```
-
-Tout ça a servi au formatage des données pour obtenir un seul fichier CSV avec toutes les données qui est tableau_final.csv
 
 ## step 6
 

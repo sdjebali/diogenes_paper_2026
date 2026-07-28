@@ -2,8 +2,12 @@
 # separates the first column (subjid) of the table into 3 different columns, 
 # name them distinctly and modify the contents of the region column to have 
 # numbers between 1 and 4 which correspond to the risk of the region
+# be careful: this script is not generic as it takes in the relative paths to the input and output files
+# (relative to where the script is run)
 
 # example of usage
+# basedir=~/bridge/workspace/sdjebali/papers/diogenes_paper_2026
+# module load devel/python/Python-3.11.1
 # cd $basedir/scripts/score2
 # python3 add_region_and_split_subjid.py
 

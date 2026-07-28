@@ -1,10 +1,14 @@
 # clinical_smoking_data_merging.py
 # merges the clinical tsv file with the simple smoking status tsv file
 # based on the patient id
+# be careful: this script is not generic as it takes in the relative paths to the input and output files
+# (relative to where the script is run)
 
 # usage example
-# cd ~/bridge/workspace/sdjebali/papers/diogenes_paper_2026/scripts/score2
-# # python3 clinical_smoking_data_merging.py 
+# basedir=~/bridge/workspace/sdjebali/papers/diogenes_paper_2026
+# module load devel/python/Python-3.11.1
+# cd $basedir/scripts/score2
+# python3 clinical_smoking_data_merging.py 
 
 # smoking status tsv file is like this
 # identifier    qdp0220
