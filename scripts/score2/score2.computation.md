@@ -49,7 +49,7 @@ SUBJID	qdp0220
 
 Here we just want a clinical file with sbp and the two cholesterols of interest at the three cids.
 
-And the main clinical file is formatted like this:
+And the main clinical file, `../../data/622.subjects.phenotypes.okheader.tsv`, is formatted like this:
 ```
 # SUBJID        Age     cid1.bmi        cid1.mean.wstcir        cid1.sbp        cid1.dbp        wk8.total.loss.lcd      cid2.bmi        cid2.mean.wstcir   cid2.sbp        cid2.dbp        diet    cid3.bmi        cid3.mean.wstcir        cid3.sbp        cid3.dbp        cid1.fast.chol     cid1.fast.tg    cid1.fast.hdlc  cid1.fast.fructos       cid1.fast.adipo cid1.fast.crp   cid2.fast.chol  cid2.fast.tg    cid2.fast.hdlc     cid2.fast.fructos       cid2.fast.adipo cid2.fast.crp   cid3.fast.chol  cid3.fast.tg    cid3.fast.hdlc  cid3.fast.fructos       cid3.fast.adipo    cid3.fast.crp   cid1.fast.ldlc  cid2.fast.ldlc  cid3.fast.ldlc  scr.total.eintake       wk4.total.eintake       cid3.total.eintake cid1.matsuda    cid2.matsuda    cid3.matsuda    cid1.ffm        cid1.fm cid2.ffm        cid2.fm cid3.ffm        cid3.fm cid1.fast.insulin  cid1.fast.glucose       cid2.fast.insulin       cid2.fast.glucose       cid3.fast.insulin       cid3.fast.glucose       cid1.insulin.auc   cid2.insulin.auc        cid3.insulin.auc        cid1.glucose.auc        cid2.glucose.auc        cid3.glucose.auc        cid1.homa.ir       cid2.homa.ir    cid3.homa.ir    cid1.mets       cid2.mets       cid3.mets
 # 1-001-2       42      30.6794419649824        110.75  120.5   81      10.69999981     27.3399706625886        105.45  103     75      3 26.0291501513686 104.3   122.5   71.5    2.884000063     0.860000014     0.629999995     132     9.880000114     0.418000013     4.4949998860.910000026     1.24000001      182     14.31461239     3.904999971     4.801000118     1.159999967     1.149999976     235     10.291921622.164999962     1.870000005     2.849999905     3.130000114     10385.09961     8351.099609     7903.600098     5.255000114     NA      8.37774086 58.89999771     40.1    55.19999695     37      54.29999924     34.90000153     11.85000038     4.400000095     6.420000076     NA7.279999733      4.199999809     5799.75 NA      4159.200195     711     NA      666     2.32    NA      1.36    0       0       0
@@ -122,23 +122,29 @@ has produced a file called `../../results/score2/patient_data_each_cid_for_score
 # 623 (22 fields) 
 ```
 
-## step 6
+## Apply the score2 script to derive score2 for each patient and CID
 
-Et enfin, les résultats du programme sont bien dans le dossier results_patients.csv obtenu grâce au programme score2_final.py
+The score2 script works on a patient file formatted like the above and is run like this:
 
 ```
-tableau_final.csv -> score2_final.py -> results_patients.csv
-ID,part,result
-001,part1,1.095968450285778
-1867 (1 fields)
+cd $basedir/scripts/score2
+python3 score2_final.py
 ```
 
-however this last file does not include all info about the patient since 001 is just part of the patient id, we should add the sex and the center to make it unique
+has produced a file called `../../results/score2/patient_cid_score2.tsv` that looks like this:
+
+```
+# ID,CID,result
+# 001,cid1,1.095968450285778
+# 1867 (1 fields)
+```
+
+however this last file does not include all info about the patient since 001 is just part of the patient id and is not unique, so the sex and the center need to be added to make it unique (see next step)
 
 
-## step 7
+## Make a `tsv` file with subjid, center, sex, diet and age information
 
-for this reason and because this file has the patients and cidno (parts) in the same order as `donnees_general_patients.csv` I am able to make a more complete tsv file with
+Here and in order to plot score2 in multiple ways, we make a more complete `tsv` file with:
 - complete patient id (subjid)
 - cid no 
 - center
@@ -146,12 +152,27 @@ for this reason and because this file has the patients and cidno (parts) in the 
 - diet
 - age 
 - score2 
-to be able to plot the score2 in multiple ways
+
+For this we will be using three files:
+- the main and exhaustive clinical data file (see above)
+- the score2 file we have generated above
+- the simple clinical data file about each patient
+```
+# SUBJID	Age	cid1.sbp	cid2.sbp	cid3.sbp	cid1.fast.chol	cid1.fast.hdlc	cid2.fast.chol	cid2.fast.hdlc	cid3.fast.chol	cid3.fast.hdlc
+# 1-001-2	42	120.5	103	122.5	2.884000063	0.629999995	4.494999886	1.24000001	4.801000118	1.149999976
+# 623 (11 fields)
+```
+
+and the script is the following:
+```
+cd $basedir/results/score2
+awk -v fileRef1=../../data/622.subjects.phenotypes.okheader.tsv -v fileRef2=patient_cid_score2.tsv 'BEGIN{OFS="\t";  while (getline < fileRef1 >0){diet[$1]=$12} while (getline < fileRef2 >0){n++; if(n>=2){split($1,a,","); split(a[2],b,"cid"); sc2[(n-1)]=a[3]}}} NR==1{print "subjid", "cidno", "center", "sex", "diet", "age", "score2"} NR>=2{split($1,a,"-"); for(i=1; i<=3; i++){print $1, i, a[1], a[3], diet[$1], $2, sc2[(NR-2)*3+i]}}' simple_clinical_data.tsv > subjid.cidno.center.sex.diet.age.score2.tsv
+```
+
+that has generated a file like this:
 
 ```
-awk -v fileRef1=donnees_patients.tsv -v fileRef2=results_patients.csv 'BEGIN{OFS="\t";  while (getline < fileRef1 >0){diet[$1]=$12} while (getline < fileRef2 >0){n++; if(n>=2){split($1,a,","); split(a[2],b,"part"); sc2[(n-1)]=a[3]}}} NR==1{print "subjid", "cidno", "center", "sex", "diet", "age", "score2"} NR>=2{split($1,a,"-"); for(i=1; i<=3; i++){print $1, i, a[1], a[3], diet[$1], $2, sc2[(NR-2)*3+i]}}' donnees_general_patients.csv > subjid.cidno.center.sex.diet.age.score2.tsv
-
-subjid	cidno	center	sex	diet	age	score2
-1-001-2	1	1	2	3	42	1.095968450285778
-1867 (7 fields)
+# subjid	cidno	center	sex	diet	age	score2
+# 1-001-2	1	1	2	3	42	1.095968450285778
+# 1867 (7 fields)
 ```
